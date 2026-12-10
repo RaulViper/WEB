@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../PageHero.astro';
 import CtaBand from '../CtaBand.astro';
 import Icon from '../Icon.astro';
+import Figure from '../Figure.astro';
 import { ui, r, detail, type Lang } from '../../i18n';
 import { byLang, pageData } from '../../lib/content';
 interface Props { lang: Lang }
@@ -15,6 +16,7 @@ const readLbl = lang === 'es' ? 'Para leer' : 'Further reading';
 ---
 <Base lang={lang} title={p.seo_titulo} description={p.seo_descripcion} alt={r('airline', other)}>
   <PageHero eyebrow={t.nav.airline} title={p.titulo} lead={p.intro} />
+  <div class="wrap fig-pull"><Figure name="pizarra-ndc" alt={lang === 'es' ? 'Dos consultores frente a una pizarra con el flujo de NDC y ONE Order' : 'Two consultants at a whiteboard mapping NDC and ONE Order flows'} ratio="16/8" pos="center 35%" /></div>
   <section class="section">
     <div class="wrap grid g-3">
       {p.temas.map((x: any, i: number) => (
@@ -44,5 +46,6 @@ const readLbl = lang === 'es' ? 'Para leer' : 'Further reading';
   <CtaBand lang={lang} title={p.cta_titulo} text={p.cta_texto} />
 </Base>
 <style>
+  .fig-pull { margin-top: -2.5rem; position: relative; }
   .topic { border-top: 4px solid var(--teal); }
 </style>

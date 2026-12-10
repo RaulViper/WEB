@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../PageHero.astro';
 import CtaBand from '../CtaBand.astro';
 import Icon from '../Icon.astro';
+import Figure from '../Figure.astro';
 import { render } from 'astro:content';
 import { ui, r, type Lang } from '../../i18n';
 import { byLang, pageData } from '../../lib/content';
@@ -18,9 +19,12 @@ const socios = await Promise.all((await byLang('socios', lang)).map(async (s: an
   <PageHero eyebrow={t.nav.about} title={p.titulo} lead={p.intro} />
 
   <section class="section">
-    <div class="wrap grid g-2">
+    <div class="wrap about-top">
+      <Figure name="reunion" alt={lang === 'es' ? 'Cliente y consultora trabajando juntos' : 'Client and consultant working together'} class="reveal about-fig" />
+      <div class="vms">
       <div class="vm reveal"><p class="eyebrow">{p.vision_titulo}</p><p class="vm__t">{p.vision}</p></div>
       <div class="vm vm--dark reveal"><p class="eyebrow">{p.mision_titulo}</p><p class="vm__t">{p.mision}</p></div>
+      </div>
     </div>
   </section>
 
@@ -68,6 +72,13 @@ const socios = await Promise.all((await byLang('socios', lang)).map(async (s: an
   <CtaBand lang={lang} title={home.cta_titulo} text={home.cta_texto} />
 </Base>
 <style>
+  .about-top { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 3vw, 2.5rem); align-items: stretch; }
+  .about-top > * { min-width: 0; }
+  :global(.about-fig) { height: 100%; min-height: 320px; }
+  :global(.about-fig) img { position: absolute; inset: 0; }
+  :global(.about-fig) { position: relative; }
+  .vms { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+  @media (max-width: 900px) { .about-top { grid-template-columns: 1fr; } }
   .vm { border-radius: var(--r-lg); padding: clamp(2rem, 4vw, 3rem); background: var(--teal-soft); }
   .vm--dark { background: var(--navy); }
   .vm--dark .eyebrow { color: var(--teal-glow); }

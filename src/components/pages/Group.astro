@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../PageHero.astro';
 import CtaBand from '../CtaBand.astro';
+import Figure from '../Figure.astro';
 import { ui, r, type Lang } from '../../i18n';
 import { byLang, pageData } from '../../lib/content';
 interface Props { lang: Lang }
@@ -13,6 +14,7 @@ const unidades = await byLang('unidades', lang);
 ---
 <Base lang={lang} title={p.grupo_eyebrow} description={`${p.grupo_titulo} ${p.grupo_texto}`} alt={r('group', other)}>
   <PageHero eyebrow={p.grupo_eyebrow} title={p.grupo_titulo} lead={p.grupo_texto} />
+  <div class="wrap" style="margin-top:-2.5rem;position:relative"><Figure name="ciudad-socios" alt="" ratio="16/7" pos="center 30%" /></div>
   <section class="section">
     <div class="wrap grid g-3">
       {unidades.map((u: any, i: number) => (

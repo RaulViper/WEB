@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../PageHero.astro';
 import Icon from '../Icon.astro';
+import Figure from '../Figure.astro';
 import ajustes from '../../data/ajustes.json';
 import { ui, r, type Lang } from '../../i18n';
 import { byLang, pageData } from '../../lib/content';
@@ -42,6 +43,7 @@ const otro2 = lang === 'es' ? 'Otro tema' : 'Something else';
         <button class="btn" type="submit">{p.form_enviar} <Icon name="arrow" /></button>
       </form>
       <aside class="info">
+        <Figure name="camino" alt="" ratio="16/10" class="info__fig" />
         <a href={`mailto:${ajustes.email}`}><Icon name="mail" /><span><small>Email</small>{ajustes.email}</span></a>
         {ajustes.whatsapp && <a href={`https://wa.me/${ajustes.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener"><Icon name="phone" /><span><small>WhatsApp</small>{ajustes.whatsapp}</span></a>}
         {ajustes.agenda && <a href={ajustes.agenda} target="_blank" rel="noopener"><Icon name="calendar" /><span><small>{lang === 'es' ? 'Agenda' : 'Book a call'}</small>{lang === 'es' ? 'Reservar 30 minutos' : 'Book 30 minutes'}</span></a>}
@@ -64,7 +66,8 @@ const otro2 = lang === 'es' ? 'Otro tema' : 'Something else';
   .form .btn { justify-self: start; }
   .hp { position: absolute; left: -9999px; }
   .info { display: grid; gap: 1rem; }
-  .info > * { display: flex; gap: 1rem; align-items: center; padding: 1.25rem 1.4rem; border-radius: var(--r-md); background: var(--navy); color: #fff; text-decoration: none; }
+  .info > :global(.info__fig) { padding: 0; background: none; }
+  .info > *:not(:global(.info__fig)) { display: flex; gap: 1rem; align-items: center; padding: 1.25rem 1.4rem; border-radius: var(--r-md); background: var(--navy); color: #fff; text-decoration: none; }
   .info > a:hover { background: var(--navy-700); }
   .info :global(svg) { color: var(--teal); flex: none; }
   .info small { display: block; font: 600 var(--fs-xs)/1 var(--f-display); letter-spacing: .14em; text-transform: uppercase; color: #98A1B2; margin-bottom: .35rem; }
