@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import CtaBand from '../CtaBand.astro';
+import { ui, r, type Lang } from '../../i18n';
+import { byLang, pageData } from '../../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const other = lang === 'es' ? 'en' : 'es';
+const p = await pageData(lang, 'inicio');
+const unidades = await byLang('unidades', lang);
+---
+<Base lang={lang} title={p.grupo_eyebrow} description={`${p.grupo_titulo} ${p.grupo_texto}`} alt={r('group', other)}>
+  <PageHero eyebrow={p.grupo_eyebrow} title={p.grupo_titulo} lead={p.grupo_texto} />
+  <section class="section">
+    <div class="wrap grid g-3">
+      {unidades.map((u: any, i: number) => (
+        <div class="u reveal">
+          <span class="u__n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="u__foco">{u.data.foco}</span>
+          <h2>{u.data.nombre}</h2>
+          <p>{u.data.resumen}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <CtaBand lang={lang} title={p.cta_titulo} text={p.cta_texto} />
+</Base>
+<style>
+  .u { background: var(--white); border-radius: var(--r-lg); padding: 2.25rem; border: 1px solid var(--line); position: relative; overflow: hidden; }
+  .u__n { position: absolute; right: 1.25rem; top: .5rem; font: 700 4.5rem/1 var(--f-display); color: var(--teal-soft); }
+  .u__foco { font: 600 var(--fs-xs)/1 var(--f-display); text-transform: uppercase; letter-spacing: .16em; color: var(--teal-ink); }
+  .u h2 { font-size: 1.5rem; margin: .8rem 0 .5rem; position: relative; }
+  .u p { margin: 0; color: var(--ink-2); position: relative; }
+</style>

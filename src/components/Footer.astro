@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+import { ui, r, type Lang } from '../i18n';
+import ajustes from '../data/ajustes.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <img src="/img/logo/2cuates-logo-horizontal-oscuro.svg" alt="2Cuates" width="230" height="64" />
+        <p>{t.footer.tagline}</p>
+      </div>
+      <nav aria-label={t.footer.company}>
+        <h2>{t.footer.company}</h2>
+        <ul>
+          <li><a href={r('services', lang)}>{t.nav.services}</a></li>
+          <li><a href={r('airline', lang)}>{t.nav.airline}</a></li>
+          <li><a href={r('group', lang)}>{t.nav.group}</a></li>
+          <li><a href={r('cases', lang)}>{t.nav.cases}</a></li>
+          <li><a href={r('insights', lang)}>{t.nav.insights}</a></li>
+          <li><a href={r('academy', lang)}>{t.nav.academy}</a></li>
+          <li><a href={r('about', lang)}>{t.nav.about}</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>{t.footer.contact}</h2>
+        <ul class="ftr__contact">
+          <li><Icon name="mail" size={18} /><a href={`mailto:${ajustes.email}`}>{ajustes.email}</a></li>
+          {ajustes.telefono && <li><Icon name="phone" size={18} /><a href={`tel:${ajustes.telefono.replace(/\s/g, '')}`}>{ajustes.telefono}</a></li>}
+          <li><Icon name="pin" size={18} /><span>{ajustes.ciudad}</span></li>
+          {ajustes.linkedin && <li><Icon name="linkedin" size={18} /><a href={ajustes.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>}
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <p>© {year} {ajustes.empresa}. {t.footer.rights}</p>
+      <ul>
+        <li><a href={r('privacy', lang)}>{t.legal.privacy}</a></li>
+        <li><a href={r('cookies', lang)}>{t.legal.cookies}</a></li>
+        <li><a href={r('terms', lang)}>{t.legal.terms}</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--navy); color: #B5BDCB; padding-block: clamp(3.5rem, 6vw, 5rem) 2rem; font-size: var(--fs-sm); }
+  .ftr__top { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr; gap: 2.5rem; padding-bottom: 3rem; border-bottom: 1px solid var(--line-dark); }
+  .ftr__brand img { height: 56px; width: auto; margin-bottom: 1.25rem; }
+  .ftr__brand p { max-width: 38ch; }
+  .ftr h2 { font: 600 var(--fs-xs)/1 var(--f-display); letter-spacing: .18em; text-transform: uppercase; color: #fff; margin: .6rem 0 1.25rem; }
+  .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+  .ftr a { text-decoration: none; color: #DDE2EA; }
+  .ftr a:hover { color: var(--teal-glow); }
+  .ftr__contact li { display: flex; gap: .65rem; align-items: center; }
+  .ftr__contact :global(svg) { color: var(--teal); flex: none; }
+  .ftr__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; font-size: var(--fs-xs); }
+  .ftr__bottom p { margin: 0; }
+  .ftr__bottom ul { display: flex; gap: 1.5rem; }
+  @media (max-width: 860px) { .ftr__top { grid-template-columns: 1fr 1fr; } .ftr__brand { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .ftr__top { grid-template-columns: 1fr; } }
+</style>

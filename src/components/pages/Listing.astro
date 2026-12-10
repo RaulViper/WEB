@@ -1,0 +1,53 @@
+---
+/** Índice de Casos o Insights */
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import CtaBand from '../CtaBand.astro';
+import Icon from '../Icon.astro';
+import { ui, r, detail, type Lang } from '../../i18n';
+import { byLang, pageData } from '../../lib/content';
+interface Props { lang: Lang; kind: 'cases' | 'insights' }
+const { lang, kind } = Astro.props;
+const t = ui[lang];
+const other = lang === 'es' ? 'en' : 'es';
+const home = await pageData(lang, 'inicio');
+const items = await byLang(kind === 'cases' ? 'casos' : 'insights', lang);
+const fmt = new Intl.DateTimeFormat(t.date, { timeZone: 'UTC', year: 'numeric', month: 'long' });
+const copy = {
+  cases: {
+    es: { lead: 'Retos reales, cómo los resolvimos y qué cambió en cifras.', empty: 'Estamos documentando nuestros primeros casos. Si quiere conocer proyectos similares al suyo, escríbanos.' },
+    en: { lead: 'Real challenges, how we solved them and what changed, in numbers.', empty: "We're documenting our first case studies. If you'd like to hear about projects similar to yours, get in touch." },
+  },
+  insights: {
+    es: { lead: 'Análisis y guías prácticas sobre tecnología, procesos e industria aérea.', empty: 'Pronto publicaremos nuevos artículos.' },
+    en: { lead: 'Analysis and practical guides on technology, processes and the airline industry.', empty: 'New articles coming soon.' },
+  },
+}[kind][lang];
+---
+<Base lang={lang} title={t.nav[kind]} description={copy.lead} alt={r(kind, other)}>
+  <PageHero eyebrow="2Cuates" title={t.nav[kind]} lead={copy.lead} />
+  <section class="section">
+    <div class="wrap">
+      {items.length === 0 ? (
+        <p class="empty">{copy.empty}</p>
+      ) : (
+        <div class="grid g-3">
+          {items.map((a: any) => (
+            <a class="card reveal" href={detail(kind, a.slug, lang)}>
+              <span class="num">{kind === 'cases' ? a.data.sector : a.data.etiquetas.slice(0, 2).join(' · ')}</span>
+              <h3>{a.data.titulo}</h3>
+              <p>{a.data.resumen}</p>
+              <span class="meta">{fmt.format(a.data.fecha)}</span>
+              <span class="more">{t.readMore} <Icon name="arrow" size={18} /></span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+  <CtaBand lang={lang} title={home.cta_titulo} text={home.cta_texto} />
+</Base>
+<style>
+  .empty { font-size: var(--fs-lg); color: var(--ink-2); max-width: 55ch; }
+  .meta { display: block; margin-top: 1rem; font-size: var(--fs-xs); color: var(--muted); }
+</style>

@@ -1,0 +1,10 @@
+---
+import P from '../../../components/pages/Article.astro';
+import { byLang } from '../../../lib/content';
+export async function getStaticPaths() {
+  const items = await byLang('casos', 'en');
+  return items.map((entry: any) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<P lang="en" kind="cases" entry={entry} />

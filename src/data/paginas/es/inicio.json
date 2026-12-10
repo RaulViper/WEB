@@ -1,0 +1,85 @@
+{
+  "seo_titulo": "2Cuates · Consultoría en tecnología, procesos y transformación",
+  "seo_descripcion": "Consultoría en arquitectura tecnológica, procesos y transformación. Especialistas en la industria aérea: NDC, ONE Order, Settlement y Revenue Accounting. Lima, Perú.",
+  "hero_eyebrow": "Consultoría · Tecnología · Servicios profesionales",
+  "hero_titulo": "Capacidades distintas. Un solo equipo.",
+  "hero_texto": "Diseñamos e implementamos transformaciones que integran estrategia, tecnología y operación, y nos quedamos hasta que dan resultados.",
+  "hero_cta": "Agenda una conversación",
+  "hero_cta2": "Ver servicios",
+  "cifras": [
+    {
+      "cifra": "30",
+      "texto": "años en la industria aérea"
+    },
+    {
+      "cifra": "8",
+      "texto": "líneas de servicio"
+    },
+    {
+      "cifra": "6",
+      "texto": "unidades de negocio"
+    },
+    {
+      "cifra": "ES · EN",
+      "texto": "trabajamos en ambos idiomas"
+    }
+  ],
+  "servicios_eyebrow": "Qué hacemos",
+  "servicios_titulo": "Trabajamos dentro de su equipo, no desde afuera.",
+  "servicios_texto": "Ocho líneas de servicio para llevar una transformación desde el diagnóstico hasta la operación diaria.",
+  "aereo_eyebrow": "Especialidad",
+  "aereo_titulo": "Hablamos el idioma de las aerolíneas.",
+  "aereo_texto": "Venimos de aerolíneas, agencias y proveedores de tecnología del sector. Entendemos cómo se vende, se emite, se liquida y se contabiliza un boleto, y qué cambia con la venta basada en ofertas y órdenes.",
+  "aereo_temas": [
+    "NDC y distribución moderna",
+    "ONE Order y Offers & Orders",
+    "Settlement y Revenue Accounting",
+    "Revenue Management y precios",
+    "Pagos y conciliación"
+  ],
+  "porque_eyebrow": "Por qué 2Cuates",
+  "porque_titulo": "Preguntamos antes de proponer.",
+  "principios": [
+    {
+      "titulo": "Responsabilidad compartida",
+      "texto": "Respondemos por el resultado, no solo por el entregable."
+    },
+    {
+      "titulo": "Primero entender",
+      "texto": "Cuestionamos el requerimiento antes de escribir una propuesta."
+    },
+    {
+      "titulo": "Tecnología para personas",
+      "texto": "Si el equipo no la usa, la solución no sirve."
+    },
+    {
+      "titulo": "Negocio y tecnología juntos",
+      "texto": "Alineamos ambos frentes desde el primer día."
+    }
+  ],
+  "grupo_eyebrow": "Grupo 2Cuates",
+  "grupo_titulo": "Un socio. Seis formas de avanzar.",
+  "grupo_texto": "Independientes en foco. Unidos en propósito.",
+  "extras_titulo": "Y además",
+  "extras": [
+    {
+      "titulo": "Software y propiedad intelectual",
+      "texto": "Creamos, licenciamos y protegemos software propio."
+    },
+    {
+      "titulo": "Formación",
+      "texto": "Talleres y cursos para equipos."
+    },
+    {
+      "titulo": "Representación comercial",
+      "texto": "Soluciones globales para mercados locales."
+    },
+    {
+      "titulo": "Sin fronteras",
+      "texto": "Trabajamos donde esté el cliente."
+    }
+  ],
+  "insights_titulo": "Lo último en Insights",
+  "cta_titulo": "¿Construimos algo que valga la pena?",
+  "cta_texto": "Una conversación directa sobre su reto. Sin discurso de ventas."
+}

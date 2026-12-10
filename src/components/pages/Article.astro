@@ -1,0 +1,53 @@
+---
+/** Detalle de un Caso o un Insight */
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../CtaBand.astro';
+import { render } from 'astro:content';
+import { ui, r, detail, type Lang } from '../../i18n';
+import { pageData } from '../../lib/content';
+interface Props { lang: Lang; kind: 'cases' | 'insights'; entry: any }
+const { lang, kind, entry } = Astro.props;
+const t = ui[lang];
+const other = lang === 'es' ? 'en' : 'es';
+const home = await pageData(lang, 'inicio');
+const { Content } = await render(entry);
+const fmt = new Intl.DateTimeFormat(t.date, { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
+const d = entry.data;
+---
+<Base lang={lang} title={d.titulo} description={d.resumen} alt={detail(kind, entry.slug, other)}>
+  <article>
+    <header class="page-hero">
+      <div class="wrap">
+        <a class="back" href={r(kind, lang)}>← {t.nav[kind]}</a>
+        <h1>{d.titulo}</h1>
+        <p class="lead">{d.resumen}</p>
+        <p class="meta">
+          {kind === 'insights' ? `${d.autor} · ` : `${d.cliente} · ${d.sector} · `}
+          <time datetime={d.fecha.toISOString()}>{fmt.format(d.fecha)}</time>
+        </p>
+      </div>
+    </header>
+    {kind === 'cases' && d.resultados.length > 0 && (
+      <div class="wrap results">
+        {d.resultados.map((x: any) => <div><strong>{x.cifra}</strong><span>{x.texto}</span></div>)}
+      </div>
+    )}
+    <div class="section">
+      <div class="wrap"><div class="prose body"><Content /></div></div>
+    </div>
+  </article>
+  <CtaBand lang={lang} title={home.cta_titulo} text={home.cta_texto} />
+</Base>
+<style>
+  .back { display: inline-block; margin-bottom: 1.5rem; color: var(--teal-glow); text-decoration: none; font-weight: 600; }
+  .page-hero h1 { max-width: 26ch; }
+  .meta { color: #98A1B2; font-size: var(--fs-sm); margin-top: 1.5rem; }
+  .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: -2rem; position: relative; }
+  .results div { background: var(--teal); color: var(--navy); border-radius: var(--r-md); padding: 1.5rem; }
+  .results strong { display: block; font: 700 2.2rem/1 var(--f-display); margin-bottom: .4rem; }
+  .body { margin-inline: auto; font-size: 1.075rem; }
+  .body :global(strong) { color: var(--ink); }
+  .body :global(blockquote) { margin: 2rem 0; padding: 1.25rem 1.5rem; background: var(--teal-soft); border-left: 4px solid var(--teal); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+  .body :global(table) { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); margin: 1.5rem 0; }
+  .body :global(th), .body :global(td) { border-bottom: 1px solid var(--line); padding: .6rem .5rem; text-align: left; }
+</style>

@@ -1,0 +1,251 @@
+# Panel de edición de 2cuates.com — Sveltia CMS
+backend:
+  name: github
+  repo: RaulViper/web
+  branch: main
+  commit_messages:
+    create: "Crear {{collection}} «{{slug}}»"
+    update: "Actualizar {{collection}} «{{slug}}»"
+    delete: "Eliminar {{collection}} «{{slug}}»"
+    uploadMedia: "Subir «{{path}}»"
+    deleteMedia: "Eliminar «{{path}}»"
+
+site_url: https://2cuates.com
+logo_url: /favicon.svg
+media_folder: public/img/uploads
+public_folder: /img/uploads
+
+i18n:
+  structure: multiple_folders
+  locales: [es, en]
+  default_locale: es
+
+collections:
+  # ---------- Páginas ----------
+  - name: paginas
+    label: Páginas
+    i18n: true
+    files:
+      - name: inicio
+        label: Inicio
+        file: src/data/paginas/{{locale}}/inicio.json
+        i18n: true
+        fields:
+          - { name: seo_titulo, label: "Título para Google", widget: string, i18n: true }
+          - { name: seo_descripcion, label: "Descripción para Google", widget: text, i18n: true }
+          - { name: hero_eyebrow, label: "Portada · antetítulo", widget: string, i18n: true }
+          - { name: hero_titulo, label: "Portada · titular", widget: string, i18n: true }
+          - { name: hero_texto, label: "Portada · texto", widget: text, i18n: true }
+          - { name: hero_cta, label: "Portada · botón principal", widget: string, i18n: true }
+          - { name: hero_cta2, label: "Portada · botón secundario", widget: string, i18n: true }
+          - name: cifras
+            label: Cifras
+            widget: list
+            i18n: true
+            fields:
+              - { name: cifra, label: Cifra, widget: string }
+              - { name: texto, label: Texto, widget: string }
+          - { name: servicios_eyebrow, label: "Servicios · antetítulo", widget: string, i18n: true }
+          - { name: servicios_titulo, label: "Servicios · titular", widget: string, i18n: true }
+          - { name: servicios_texto, label: "Servicios · texto", widget: text, i18n: true }
+          - { name: aereo_eyebrow, label: "Industria aérea · antetítulo", widget: string, i18n: true }
+          - { name: aereo_titulo, label: "Industria aérea · titular", widget: string, i18n: true }
+          - { name: aereo_texto, label: "Industria aérea · texto", widget: text, i18n: true }
+          - { name: aereo_temas, label: "Industria aérea · temas", widget: list, i18n: true }
+          - { name: porque_eyebrow, label: "Por qué · antetítulo", widget: string, i18n: true }
+          - { name: porque_titulo, label: "Por qué · titular", widget: string, i18n: true }
+          - name: principios
+            label: Principios
+            widget: list
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+          - { name: grupo_eyebrow, label: "Grupo · antetítulo", widget: string, i18n: true }
+          - { name: grupo_titulo, label: "Grupo · titular", widget: string, i18n: true }
+          - { name: grupo_texto, label: "Grupo · lema", widget: string, i18n: true }
+          - { name: extras_titulo, label: "Extras · título", widget: string, i18n: true }
+          - name: extras
+            label: Extras
+            widget: list
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+          - { name: insights_titulo, label: "Insights · título", widget: string, i18n: true }
+          - { name: cta_titulo, label: "Llamada final · titular", widget: string, i18n: true }
+          - { name: cta_texto, label: "Llamada final · texto", widget: text, i18n: true }
+
+      - name: nosotros
+        label: Nosotros
+        file: src/data/paginas/{{locale}}/nosotros.json
+        i18n: true
+        fields:
+          - { name: seo_titulo, label: "Título para Google", widget: string, i18n: true }
+          - { name: seo_descripcion, label: "Descripción para Google", widget: text, i18n: true }
+          - { name: titulo, label: Titular, widget: string, i18n: true }
+          - { name: intro, label: Introducción, widget: text, i18n: true }
+          - { name: vision_titulo, label: "Visión · título", widget: string, i18n: true }
+          - { name: vision, label: Visión, widget: text, i18n: true }
+          - { name: mision_titulo, label: "Misión · título", widget: string, i18n: true }
+          - { name: mision, label: Misión, widget: text, i18n: true }
+          - { name: equipo_titulo, label: "Equipo · título", widget: string, i18n: true }
+          - { name: bic_titulo, label: "Sociedad BIC · título", widget: string, i18n: true }
+          - { name: bic_texto, label: "Sociedad BIC · texto", widget: text, i18n: true }
+
+      - name: industria
+        label: Industria aérea
+        file: src/data/paginas/{{locale}}/industria.json
+        i18n: true
+        fields:
+          - { name: seo_titulo, label: "Título para Google", widget: string, i18n: true }
+          - { name: seo_descripcion, label: "Descripción para Google", widget: text, i18n: true }
+          - { name: titulo, label: Titular, widget: string, i18n: true }
+          - { name: intro, label: Introducción, widget: text, i18n: true }
+          - name: temas
+            label: Temas
+            widget: list
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+          - { name: cta_titulo, label: "Llamada final · titular", widget: string, i18n: true }
+          - { name: cta_texto, label: "Llamada final · texto", widget: text, i18n: true }
+
+      - name: contacto
+        label: Contacto
+        file: src/data/paginas/{{locale}}/contacto.json
+        i18n: true
+        fields:
+          - { name: seo_titulo, label: "Título para Google", widget: string, i18n: true }
+          - { name: seo_descripcion, label: "Descripción para Google", widget: text, i18n: true }
+          - { name: titulo, label: Titular, widget: string, i18n: true }
+          - { name: intro, label: Introducción, widget: text, i18n: true }
+          - { name: form_nombre, label: "Campo nombre", widget: string, i18n: true }
+          - { name: form_empresa, label: "Campo empresa", widget: string, i18n: true }
+          - { name: form_email, label: "Campo correo", widget: string, i18n: true }
+          - { name: form_telefono, label: "Campo teléfono", widget: string, i18n: true }
+          - { name: form_interes, label: "Campo interés", widget: string, i18n: true }
+          - { name: form_mensaje, label: "Campo mensaje", widget: string, i18n: true }
+          - { name: form_privacidad, label: "Texto privacidad", widget: string, i18n: true }
+          - { name: form_enviar, label: "Botón enviar", widget: string, i18n: true }
+          - { name: gracias_titulo, label: "Gracias · titular", widget: string, i18n: true }
+          - { name: gracias_texto, label: "Gracias · texto", widget: text, i18n: true }
+
+  # ---------- Colecciones ----------
+  - name: servicios
+    label: Servicios
+    label_singular: Servicio
+    folder: src/content/servicios
+    extension: md
+    format: frontmatter
+    create: true
+    i18n: true
+    slug: "{{slug}}"
+    summary: "{{orden}} · {{titulo}}"
+    sortable_fields: [orden, titulo]
+    fields:
+      - { name: titulo, label: Título, widget: string, i18n: true }
+      - { name: resumen, label: Resumen, widget: text, i18n: true }
+      - name: icono
+        label: Ícono
+        widget: select
+        i18n: duplicate
+        options: [strategy, architecture, transform, code, integration, cloud, data, ops, plane, spark, book]
+      - { name: orden, label: Orden, widget: number, value_type: int, i18n: duplicate }
+      - { name: entregables, label: Entregables, widget: list, i18n: true }
+      - { name: body, label: Contenido, widget: markdown, i18n: true }
+
+  - name: casos
+    label: Casos
+    label_singular: Caso
+    folder: src/content/casos
+    extension: md
+    format: frontmatter
+    create: true
+    i18n: true
+    slug: "{{slug}}"
+    fields:
+      - { name: titulo, label: Título, widget: string, i18n: true }
+      - { name: cliente, label: "Cliente (o descripción anónima)", widget: string, i18n: true }
+      - { name: sector, label: Sector, widget: string, i18n: true }
+      - { name: resumen, label: Resumen, widget: text, i18n: true }
+      - name: resultados
+        label: Resultados
+        widget: list
+        i18n: true
+        fields:
+          - { name: cifra, label: "Cifra (ej. -40%)", widget: string }
+          - { name: texto, label: Texto, widget: string }
+      - { name: fecha, label: Fecha, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, i18n: duplicate }
+      - { name: publicado, label: Publicado, widget: boolean, default: true, i18n: duplicate }
+      - { name: body, label: Contenido, widget: markdown, i18n: true }
+
+  - name: insights
+    label: Insights
+    label_singular: Artículo
+    folder: src/content/insights
+    extension: md
+    format: frontmatter
+    create: true
+    i18n: true
+    slug: "{{slug}}"
+    sortable_fields: [fecha, titulo]
+    fields:
+      - { name: titulo, label: Título, widget: string, i18n: true }
+      - { name: resumen, label: Resumen, widget: text, i18n: true }
+      - { name: autor, label: Autor, widget: string, default: "2Cuates", i18n: duplicate }
+      - { name: fecha, label: Fecha, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, i18n: duplicate }
+      - { name: etiquetas, label: Etiquetas, widget: list, i18n: true }
+      - { name: publicado, label: Publicado, widget: boolean, default: true, i18n: duplicate }
+      - { name: body, label: Contenido, widget: markdown, i18n: true }
+
+  - name: unidades
+    label: Unidades del Grupo
+    label_singular: Unidad
+    folder: src/content/unidades
+    extension: md
+    format: frontmatter
+    create: true
+    i18n: true
+    slug: "{{slug}}"
+    summary: "{{orden}} · {{nombre}}"
+    fields:
+      - { name: nombre, label: Nombre, widget: string, i18n: duplicate }
+      - { name: foco, label: Foco, widget: string, i18n: true }
+      - { name: resumen, label: Resumen, widget: text, i18n: true }
+      - { name: orden, label: Orden, widget: number, value_type: int, i18n: duplicate }
+
+  - name: socios
+    label: Socios
+    label_singular: Socio
+    folder: src/content/socios
+    extension: md
+    format: frontmatter
+    create: true
+    i18n: true
+    slug: "{{slug}}"
+    fields:
+      - { name: nombre, label: Nombre, widget: string, i18n: duplicate }
+      - { name: cargo, label: Cargo, widget: string, i18n: true }
+      - { name: foto, label: Foto, widget: image, required: false, i18n: duplicate }
+      - { name: linkedin, label: "LinkedIn (URL)", widget: string, required: false, i18n: duplicate }
+      - { name: orden, label: Orden, widget: number, value_type: int, i18n: duplicate }
+      - { name: publicado, label: Publicado, widget: boolean, default: true, i18n: duplicate }
+      - { name: body, label: Biografía, widget: markdown, i18n: true }
+
+  # ---------- Ajustes ----------
+  - name: ajustes
+    label: Ajustes
+    files:
+      - name: generales
+        label: Datos de contacto
+        file: src/data/ajustes.json
+        fields:
+          - { name: empresa, label: Razón social, widget: string }
+          - { name: email, label: Correo, widget: string }
+          - { name: telefono, label: Teléfono, widget: string, required: false }
+          - { name: whatsapp, label: "WhatsApp (con código de país)", widget: string, required: false }
+          - { name: ciudad, label: Ciudad, widget: string }
+          - { name: linkedin, label: "LinkedIn (URL)", widget: string, required: false }
+          - { name: agenda, label: "Enlace de agenda (Calendly, Bookings)", widget: string, required: false }

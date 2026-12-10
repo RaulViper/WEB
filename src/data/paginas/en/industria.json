@@ -1,0 +1,34 @@
+{
+  "seo_titulo": "Airline industry",
+  "seo_descripcion": "Consulting for airlines and agencies: NDC, ONE Order, Settlement, Revenue Accounting, Revenue Management and payments.",
+  "titulo": "Consulting for airlines, agencies and industry providers.",
+  "intro": "30 years in the airline industry, across three countries and every link in the chain: agency, airline, service provider and ATPCO.",
+  "temas": [
+    {
+      "titulo": "Modern Airline Retailing",
+      "texto": "From filed fares to offer- and order-based retailing. Roadmaps, business cases and prioritization."
+    },
+    {
+      "titulo": "NDC",
+      "texto": "Distribution strategy, channel parity, aggregators and agency connectivity."
+    },
+    {
+      "titulo": "ONE Order",
+      "texto": "Impact assessment across reservations, ticketing, servicing and accounting. Transition design from PNR and ticket."
+    },
+    {
+      "titulo": "Settlement & Revenue Accounting",
+      "texto": "Agency and interline settlement, revenue audit, BSP/ARC and back-office modernization."
+    },
+    {
+      "titulo": "Revenue Management & pricing",
+      "texto": "Dynamic offers, continuous pricing and alignment between RM, distribution and finance."
+    },
+    {
+      "titulo": "Payments & reconciliation",
+      "texto": "Payment methods, fraud prevention and reconciling collections against sales."
+    }
+  ],
+  "cta_titulo": "Is your airline evaluating NDC or ONE Order?",
+  "cta_texto": "Let's review where you are today and what to do first."
+}

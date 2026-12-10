@@ -1,0 +1,50 @@
+---
+/** Páginas simples: Academy, Gracias, Legales */
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import CtaBand from '../CtaBand.astro';
+import Icon from '../Icon.astro';
+import { ui, r, type Lang, type RouteKey } from '../../i18n';
+import { pageData } from '../../lib/content';
+import ajustes from '../../data/ajustes.json';
+interface Props { lang: Lang; page: 'academy' | 'thanks' | 'privacy' | 'cookies' | 'terms' }
+const { lang, page } = Astro.props;
+const t = ui[lang];
+const other = lang === 'es' ? 'en' : 'es';
+const home = await pageData(lang, 'inicio');
+const c = await pageData(lang, 'contacto');
+const legalModules = import.meta.glob('../../data/legal/*.md', { eager: true }) as Record<string, any>;
+const legal = legalModules[`../../data/legal/${page}-${lang}.md`];
+const titles: Record<string, string> = { privacy: t.legal.privacy, cookies: t.legal.cookies, terms: t.legal.terms };
+const academy = lang === 'es'
+  ? { lead: 'Talleres y cursos para equipos que necesitan entender y ejecutar la transformación, no solo escucharla.', items: ['Talleres a la medida de su equipo, presenciales o remotos', 'Contenido basado en proyectos reales y casos citados con su fuente', 'Ejercicios y plantillas para aplicar la misma semana'], cta: 'Solicitar un taller' }
+  : { lead: 'Workshops and courses for teams that need to understand and execute the transformation, not just hear about it.', items: ['Workshops tailored to your team, on-site or remote', 'Content based on real projects and sourced cases', 'Exercises and templates to apply the same week'], cta: 'Request a workshop' };
+---
+<Base lang={lang} title={page === 'thanks' ? c.gracias_titulo : page === 'academy' ? '2Cuates Academy' : titles[page]} description={page === 'academy' ? academy.lead : titles[page] ?? c.gracias_texto} alt={r(page as RouteKey, other)}>
+  {page === 'academy' && (
+    <>
+      <PageHero eyebrow={t.nav.academy} title="2Cuates Academy" lead={academy.lead} />
+      <section class="section"><div class="wrap">
+        <ul class="ticks">{academy.items.map((x) => <li><Icon name="check" />{x}</li>)}</ul>
+        <a class="btn" href={r('contact', lang)}>{academy.cta} <Icon name="arrow" /></a>
+      </div></section>
+      <CtaBand lang={lang} title={home.cta_titulo} text={home.cta_texto} />
+    </>
+  )}
+  {page === 'thanks' && (
+    <PageHero title={c.gracias_titulo} lead={c.gracias_texto}>
+      <a class="btn btn--teal" style="margin-top:1.5rem" href={r('home', lang)}>{t.back} <Icon name="arrow" /></a>
+    </PageHero>
+  )}
+  {legal && (
+    <>
+      <PageHero eyebrow={t.footer.legal} title={titles[page]} />
+      <section class="section"><div class="wrap"><div class="prose"><legal.Content /><p><strong>{ajustes.empresa}</strong> · <a href={`mailto:${ajustes.email}`}>{ajustes.email}</a></p></div></div></section>
+    </>
+  )}
+</Base>
+<style>
+  .ticks { list-style: none; padding: 0; margin: 0 0 2.5rem; display: grid; gap: 1rem; max-width: 60ch; }
+  .ticks li { display: flex; gap: .8rem; font-size: var(--fs-lg); }
+  .ticks :global(svg) { color: var(--teal-ink); flex: none; margin-top: 4px; }
+</style>

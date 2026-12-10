@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import CtaBand from '../CtaBand.astro';
+import Icon from '../Icon.astro';
+import { ui, r, detail, type Lang } from '../../i18n';
+import { byLang, pageData } from '../../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const other = lang === 'es' ? 'en' : 'es';
+const p = await pageData(lang, 'industria');
+const posts = (await byLang('insights', lang)).slice(0, 2);
+const readLbl = lang === 'es' ? 'Para leer' : 'Further reading';
+---
+<Base lang={lang} title={p.seo_titulo} description={p.seo_descripcion} alt={r('airline', other)}>
+  <PageHero eyebrow={t.nav.airline} title={p.titulo} lead={p.intro} />
+  <section class="section">
+    <div class="wrap grid g-3">
+      {p.temas.map((x: any, i: number) => (
+        <div class="card topic reveal">
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{x.titulo}</h3>
+          <p>{x.texto}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  {posts.length > 0 && (
+    <section class="section section--white">
+      <div class="wrap">
+        <h2 style="font-size:var(--fs-xl)">{readLbl}</h2>
+        <div class="grid g-2" style="margin-top:1.5rem">
+          {posts.map((a: any) => (
+            <a class="card" href={detail('insights', a.slug, lang)}>
+              <h3>{a.data.titulo}</h3><p>{a.data.resumen}</p>
+              <span class="more">{t.readMore} <Icon name="arrow" size={18} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  <CtaBand lang={lang} title={p.cta_titulo} text={p.cta_texto} />
+</Base>
+<style>
+  .topic { border-top: 4px solid var(--teal); }
+</style>

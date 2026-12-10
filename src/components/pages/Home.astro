@@ -1,0 +1,199 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import CtaBand from '../CtaBand.astro';
+import { ui, r, detail, type Lang } from '../../i18n';
+import { byLang, pageData } from '../../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const p = await pageData(lang, 'inicio');
+const servicios = await byLang('servicios', lang);
+const unidades = await byLang('unidades', lang);
+const insights = (await byLang('insights', lang)).slice(0, 3);
+const fmt = new Intl.DateTimeFormat(t.date, { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
+---
+<Base lang={lang} title={p.seo_titulo} description={p.seo_descripcion} alt={r('home', lang === 'es' ? 'en' : 'es')}>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <p class="eyebrow">{p.hero_eyebrow}</p>
+        <h1>{p.hero_titulo}</h1>
+        <p class="lead">{p.hero_texto}</p>
+        <div class="hero__ctas">
+          <a class="btn" href={r('contact', lang)}>{p.hero_cta} <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href={r('services', lang)}>{p.hero_cta2}</a>
+        </div>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <div class="tile tile--teal"><span class="accent">It always</span></div>
+        <div class="tile tile--navy"><span class="accent">takes two</span></div>
+        <img class="hero__mark" src="/img/logo/2cuates-isotipo-mono-blanco.svg" alt="" width="120" height="120" />
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="stats">
+        {p.cifras.map((c: any) => <li><strong>{c.cifra}</strong><span>{c.texto}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">{p.servicios_eyebrow}</p>
+        <h2>{p.servicios_titulo}</h2>
+        <p class="lead">{p.servicios_texto}</p>
+      </div>
+      <div class="grid g-4">
+        {servicios.map((s: any, i: number) => (
+          <a class="card svc reveal" href={detail('services', s.slug, lang)} style={`transition-delay:${(i % 4) * 60}ms`}>
+            <span class="svc__icon"><Icon name={s.data.icono} /></span>
+            <h3>{s.data.titulo}</h3>
+            <p>{s.data.resumen}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIA AÉREA -->
+  <section class="section section--dark air">
+    <div class="wrap air__in">
+      <div class="reveal">
+        <p class="eyebrow">{p.aereo_eyebrow}</p>
+        <h2>{p.aereo_titulo}</h2>
+        <p class="lead">{p.aereo_texto}</p>
+        <a class="btn btn--teal" href={r('airline', lang)}>{t.nav.airline} <Icon name="arrow" /></a>
+      </div>
+      <ul class="air__list reveal">
+        {p.aereo_temas.map((x: string, i: number) => (
+          <li><span class="air__n">{String(i + 1).padStart(2, '0')}</span>{x}</li>
+        ))}
+      </ul>
+    </div>
+    <Icon name="plane" size={420} class="air__plane" />
+  </section>
+
+  <!-- POR QUÉ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">{p.porque_eyebrow}</p>
+        <h2>{p.porque_titulo}</h2>
+      </div>
+      <div class="grid g-4">
+        {p.principios.map((x: any, i: number) => (
+          <div class="card reveal" style={`transition-delay:${i * 60}ms`}>
+            <span class="num">0{i + 1}</span>
+            <h3>{x.titulo}</h3>
+            <p>{x.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GRUPO -->
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="head head--center reveal">
+        <p class="eyebrow">{p.grupo_eyebrow}</p>
+        <h2>{p.grupo_titulo}</h2>
+        <p class="lead" style="margin-inline:auto"><span class="accent" style="font-size:1.25em">{p.grupo_texto}</span></p>
+      </div>
+      <div class="grid g-3 units">
+        {unidades.map((u: any) => (
+          <div class="unit reveal">
+            <span class="unit__foco">{u.data.foco}</span>
+            <h3>{u.data.nombre}</h3>
+            <p>{u.data.resumen}</p>
+          </div>
+        ))}
+      </div>
+      <div class="extras reveal">
+        <h3>{p.extras_titulo}</h3>
+        <ul>
+          {p.extras.map((x: any) => <li><Icon name="check" size={20} /><div><strong>{x.titulo}.</strong> {x.texto}</div></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  {insights.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="head-row reveal">
+          <h2>{p.insights_titulo}</h2>
+          <a class="more" href={r('insights', lang)}>{t.seeAll} <Icon name="arrow" size={18} /></a>
+        </div>
+        <div class="grid g-3">
+          {insights.map((a: any) => (
+            <a class="card post reveal" href={detail('insights', a.slug, lang)}>
+              <span class="num">{a.data.etiquetas.slice(0, 2).join(' · ')}</span>
+              <h3>{a.data.titulo}</h3>
+              <p>{a.data.resumen}</p>
+              <span class="post__date">{fmt.format(a.data.fecha)}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand lang={lang} title={p.cta_titulo} text={p.cta_texto} />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem); overflow: hidden; }
+  .hero__in { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .hero h1 { max-width: 13ch; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
+  .hero__art { position: relative; aspect-ratio: 1; max-width: 460px; justify-self: end; width: 100%; }
+  .tile { position: absolute; width: 64%; aspect-ratio: 1; border-radius: 26%; display: flex; padding: 9%; color: #fff; font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 1; }
+  .tile--teal { background: var(--teal); left: 0; top: 0; align-items: flex-start; color: var(--navy); animation: float 9s ease-in-out infinite; }
+  .tile--navy { background: var(--navy); right: 0; bottom: 0; align-items: flex-end; justify-content: flex-end; box-shadow: 0 0 0 14px var(--paper); animation: float 9s ease-in-out -4.5s infinite; }
+  .hero__mark { position: absolute; right: 10%; top: 44%; width: 16%; opacity: .08; }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  .stats { list-style: none; margin: clamp(3rem, 6vw, 5rem) 0 0; padding: 1.75rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; border-top: 1px solid var(--line); }
+  .stats strong { display: block; font: 700 clamp(1.9rem, 3vw, 2.6rem)/1 var(--f-display); color: var(--navy); margin-bottom: .4rem; }
+  .stats span { color: var(--muted); font-size: var(--fs-sm); }
+
+  .svc__icon { width: 48px; height: 48px; border-radius: 14px; background: var(--teal-soft); color: var(--teal-ink); display: grid; place-items: center; margin-bottom: 1.4rem; transition: background .25s, color .25s; }
+  .svc:hover .svc__icon { background: var(--teal); color: var(--navy); }
+
+  .air { position: relative; overflow: hidden; }
+  .air__in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; position: relative; z-index: 1; }
+  .air .lead { margin-bottom: 2rem; }
+  .air__list { list-style: none; margin: 0; padding: 0; }
+  .air__list li { display: flex; gap: 1.25rem; align-items: baseline; padding: 1.15rem 0; border-bottom: 1px solid var(--line-dark); font: 600 var(--fs-lg)/1.3 var(--f-display); color: #fff; }
+  .air__n { font-size: var(--fs-xs); color: var(--teal-glow); letter-spacing: .12em; }
+  :global(.air__plane) { position: absolute; right: -80px; top: -60px; color: #fff; opacity: .035; transform: rotate(35deg); }
+
+  .units { margin-bottom: 3rem; }
+  .unit { padding: 1.75rem; border-radius: var(--r-md); background: var(--paper); border-left: 4px solid var(--teal); }
+  .unit h3 { font-size: 1.3rem; margin-bottom: .35rem; }
+  .unit p { margin: 0; color: var(--ink-2); font-size: var(--fs-sm); }
+  .unit__foco { font: 600 var(--fs-xs)/1 var(--f-display); text-transform: uppercase; letter-spacing: .16em; color: var(--teal-ink); display: block; margin-bottom: .8rem; }
+  .extras { border-top: 1px solid var(--line); padding-top: 2.25rem; display: grid; grid-template-columns: 200px 1fr; gap: 2rem; }
+  .extras h3 { font-size: 1.3rem; }
+  .extras ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem 2rem; }
+  .extras li { display: flex; gap: .7rem; font-size: var(--fs-sm); color: var(--ink-2); }
+  .extras li :global(svg) { color: var(--teal-ink); flex: none; margin-top: 2px; }
+  .extras strong { color: var(--ink); }
+
+  .head-row { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2rem; }
+  .head-row h2 { margin: 0; }
+  .post__date { display: block; margin-top: 1.25rem; font-size: var(--fs-xs); color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .hero__in, .air__in { grid-template-columns: 1fr; }
+    .hero__art { max-width: 300px; justify-self: start; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .extras { grid-template-columns: 1fr; gap: 1rem; }
+  }
+</style>

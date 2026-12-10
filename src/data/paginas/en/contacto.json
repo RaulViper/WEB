@@ -1,0 +1,16 @@
+{
+  "seo_titulo": "Contact",
+  "seo_descripcion": "Write to us to talk about your project.",
+  "titulo": "Let's talk.",
+  "intro": "Tell us about your challenge. We reply within one business day.",
+  "form_nombre": "Name",
+  "form_empresa": "Company",
+  "form_email": "Email",
+  "form_telefono": "Phone (optional)",
+  "form_interes": "How can we help?",
+  "form_mensaje": "Message",
+  "form_privacidad": "I accept the privacy policy.",
+  "form_enviar": "Send message",
+  "gracias_titulo": "Message received.",
+  "gracias_texto": "Thanks for reaching out. We'll reply within one business day."
+}

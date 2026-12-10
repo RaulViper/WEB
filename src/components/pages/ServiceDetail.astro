@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import CtaBand from '../CtaBand.astro';
+import Icon from '../Icon.astro';
+import { render } from 'astro:content';
+import { ui, r, detail, type Lang } from '../../i18n';
+import { byLang, pageData } from '../../lib/content';
+interface Props { lang: Lang; entry: any }
+const { lang, entry } = Astro.props;
+const t = ui[lang];
+const other = lang === 'es' ? 'en' : 'es';
+const p = await pageData(lang, 'inicio');
+const { Content } = await render(entry);
+const otros = (await byLang('servicios', lang)).filter((s: any) => s.slug !== entry.slug).slice(0, 3);
+const label = lang === 'es' ? 'Entregables' : 'Deliverables';
+const also = lang === 'es' ? 'Otros servicios' : 'Other services';
+---
+<Base lang={lang} title={entry.data.titulo} description={entry.data.resumen} alt={detail('services', entry.slug, other)}>
+  <PageHero eyebrow={t.nav.services} title={entry.data.titulo} lead={entry.data.resumen}>
+    <a class="back" href={r('services', lang)}>← {t.back}</a>
+  </PageHero>
+  <section class="section">
+    <div class="wrap split">
+      <article class="prose"><Content /></article>
+      {entry.data.entregables.length > 0 && (
+        <aside class="deliv">
+          <h2>{label}</h2>
+          <ul>{entry.data.entregables.map((x: string) => <li><Icon name="check" size={20} />{x}</li>)}</ul>
+          <a class="btn btn--teal" href={r('contact', lang)}>{t.cta} <Icon name="arrow" /></a>
+        </aside>
+      )}
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="wrap">
+      <h2 style="font-size:var(--fs-xl)">{also}</h2>
+      <div class="grid g-3" style="margin-top:1.5rem">
+        {otros.map((s: any) => (
+          <a class="card" href={detail('services', s.slug, lang)}>
+            <h3>{s.data.titulo}</h3><p>{s.data.resumen}</p>
+            <span class="more">{t.readMore} <Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand lang={lang} title={p.cta_titulo} text={p.cta_texto} />
+</Base>
+<style>
+  .back { display: inline-block; margin-top: 1.5rem; color: var(--teal-glow); text-decoration: none; font-weight: 600; }
+  .split { display: grid; grid-template-columns: 1fr 360px; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .split .prose :global(h2:first-child) { margin-top: 0; }
+  .deliv { background: var(--navy); color: #DDE2EA; border-radius: var(--r-md); padding: 2rem; position: sticky; top: 100px; }
+  .deliv h2 { color: #fff; font-size: 1.25rem; }
+  .deliv ul { list-style: none; padding: 0; margin: 0 0 1.75rem; display: grid; gap: .9rem; }
+  .deliv li { display: flex; gap: .65rem; font-size: var(--fs-sm); }
+  .deliv li :global(svg) { color: var(--teal); flex: none; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } .deliv { position: static; } }
+</style>

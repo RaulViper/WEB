@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import CtaBand from '../CtaBand.astro';
+import Icon from '../Icon.astro';
+import { ui, r, detail, type Lang } from '../../i18n';
+import { byLang, pageData } from '../../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const p = await pageData(lang, 'inicio');
+const servicios = await byLang('servicios', lang);
+const other = lang === 'es' ? 'en' : 'es';
+---
+<Base lang={lang} title={t.nav.services} description={p.servicios_texto} alt={r('services', other)}>
+  <PageHero eyebrow={p.servicios_eyebrow} title={p.servicios_titulo} lead={p.servicios_texto} />
+  <section class="section">
+    <div class="wrap">
+      <div class="list">
+        {servicios.map((s: any, i: number) => (
+          <a class="row reveal" href={detail('services', s.slug, lang)}>
+            <span class="row__n">{String(i + 1).padStart(2, '0')}</span>
+            <span class="row__icon"><Icon name={s.data.icono} /></span>
+            <span class="row__t"><strong>{s.data.titulo}</strong><span>{s.data.resumen}</span></span>
+            <Icon name="arrow" class="row__go" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand lang={lang} title={p.cta_titulo} text={p.cta_texto} />
+</Base>
+<style>
+  .list { border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 3rem 52px 1fr 28px; gap: 1.5rem; align-items: center; padding: 1.6rem .5rem; border-bottom: 1px solid var(--line); text-decoration: none; transition: background .25s, padding .25s var(--ease); }
+  .row:hover { background: var(--white); padding-inline: 1.25rem; }
+  .row__n { font: 600 var(--fs-xs)/1 var(--f-display); color: var(--teal-ink); letter-spacing: .12em; }
+  .row__icon { width: 52px; height: 52px; border-radius: 14px; background: var(--teal-soft); color: var(--teal-ink); display: grid; place-items: center; }
+  .row__t strong { display: block; font: 700 var(--fs-xl)/1.15 var(--f-display); margin-bottom: .25rem; }
+  .row__t span { color: var(--ink-2); }
+  :global(.row__go) { color: var(--teal-ink); transition: transform .25s var(--ease); }
+  .row:hover :global(.row__go) { transform: translateX(6px); }
+  @media (max-width: 640px) { .row { grid-template-columns: 44px 1fr; } .row__n, :global(.row__go) { display: none; } .row__icon { width: 44px; height: 44px; } }
+</style>

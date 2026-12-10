@@ -1,0 +1,85 @@
+{
+  "seo_titulo": "2Cuates · Technology, process and transformation consulting",
+  "seo_descripcion": "Technology architecture, process and transformation consulting. Airline industry specialists: NDC, ONE Order, Settlement and Revenue Accounting. Lima, Peru.",
+  "hero_eyebrow": "Consulting · Technology · Professional services",
+  "hero_titulo": "Different capabilities. One team.",
+  "hero_texto": "We design and deliver transformations that bring strategy, technology and operations together, and we stay until they deliver results.",
+  "hero_cta": "Book a conversation",
+  "hero_cta2": "See services",
+  "cifras": [
+    {
+      "cifra": "30",
+      "texto": "years in the airline industry"
+    },
+    {
+      "cifra": "8",
+      "texto": "service lines"
+    },
+    {
+      "cifra": "6",
+      "texto": "business units"
+    },
+    {
+      "cifra": "ES · EN",
+      "texto": "we work in both languages"
+    }
+  ],
+  "servicios_eyebrow": "What we do",
+  "servicios_titulo": "We work inside your team, not from the outside.",
+  "servicios_texto": "Eight service lines to take a transformation from assessment to day-to-day operations.",
+  "aereo_eyebrow": "Specialty",
+  "aereo_titulo": "We speak airline.",
+  "aereo_texto": "We come from airlines, agencies and industry technology providers. We know how a ticket is sold, issued, settled and accounted for, and what changes with offer- and order-based retailing.",
+  "aereo_temas": [
+    "NDC and modern distribution",
+    "ONE Order and Offers & Orders",
+    "Settlement and Revenue Accounting",
+    "Revenue Management and pricing",
+    "Payments and reconciliation"
+  ],
+  "porque_eyebrow": "Why 2Cuates",
+  "porque_titulo": "We ask before we propose.",
+  "principios": [
+    {
+      "titulo": "Shared accountability",
+      "texto": "We answer for the outcome, not just the deliverable."
+    },
+    {
+      "titulo": "Understand first",
+      "texto": "We challenge the requirement before writing a proposal."
+    },
+    {
+      "titulo": "Technology for people",
+      "texto": "If the team doesn't use it, the solution doesn't work."
+    },
+    {
+      "titulo": "Business and technology together",
+      "texto": "We align both from day one."
+    }
+  ],
+  "grupo_eyebrow": "2Cuates Group",
+  "grupo_titulo": "One partner. Six ways forward.",
+  "grupo_texto": "Independent in focus. United in purpose.",
+  "extras_titulo": "And there's more",
+  "extras": [
+    {
+      "titulo": "Software & intellectual property",
+      "texto": "We build, license and protect proprietary software."
+    },
+    {
+      "titulo": "Training",
+      "texto": "Workshops and courses for teams."
+    },
+    {
+      "titulo": "Commercial representation",
+      "texto": "Global solutions for local markets."
+    },
+    {
+      "titulo": "No borders",
+      "texto": "We work wherever the client is."
+    }
+  ],
+  "insights_titulo": "Latest insights",
+  "cta_titulo": "Ready to build something worth it?",
+  "cta_texto": "A straight conversation about your challenge. No sales pitch."
+}

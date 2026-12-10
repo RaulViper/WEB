@@ -1,0 +1,16 @@
+{
+  "seo_titulo": "Contacto",
+  "seo_descripcion": "Escríbanos para conversar sobre su proyecto.",
+  "titulo": "Hablemos.",
+  "intro": "Cuéntenos su reto. Respondemos en menos de un día hábil.",
+  "form_nombre": "Nombre",
+  "form_empresa": "Empresa",
+  "form_email": "Correo",
+  "form_telefono": "Teléfono (opcional)",
+  "form_interes": "¿En qué podemos ayudar?",
+  "form_mensaje": "Mensaje",
+  "form_privacidad": "Acepto la política de privacidad.",
+  "form_enviar": "Enviar mensaje",
+  "gracias_titulo": "Mensaje recibido.",
+  "gracias_texto": "Gracias por escribirnos. Le respondemos en menos de un día hábil."
+}
