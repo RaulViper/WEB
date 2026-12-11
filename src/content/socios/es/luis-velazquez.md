@@ -7,6 +7,8 @@ orden: 1
 publicado: true
 ---
 
-30 años en la industria aérea: agencia de viajes, una aerolínea irlandesa, nueve años en Aeroméxico, 20 años en un proveedor de servicios de Revenue Accounting y Revenue Management, y cuatro años como Senior Manager de Settlement Transformation en ATPCO.
+30 años de experiencia en aerolíneas y en proveedores de servicios tecnológicos para la industria aérea, en Revenue Accounting, Revenue Management y distribución de tarifas (Airline Tariff Distribution).
+
+Ha trabajado en los tres lados del negocio: la aerolínea que vende, el proveedor que procesa y la plataforma que distribuye las tarifas. Su foco hoy es la transición al modelo de ofertas y órdenes, y su impacto en liquidación y contabilidad de ingresos.
 
 MBA corporativo. Estudios de economía y sistemas.
