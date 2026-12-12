@@ -3,6 +3,9 @@ backend:
   name: github
   repo: RaulViper/web
   branch: main
+  # Guardar sin publicar: cada cambio lleva [skip ci] y Netlify no reconstruye.
+  # El botón «Publicar cambios» del panel lanza una sola publicación (ver .github/workflows/publicar.yml).
+  skip_ci: true
   commit_messages:
     create: "Crear {{collection}} «{{slug}}»"
     update: "Actualizar {{collection}} «{{slug}}»"

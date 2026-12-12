@@ -1,0 +1,20 @@
+# Publica el sitio en Netlify cuando se pulsa «Publicar cambios» en el panel (Sveltia CMS).
+# Los guardados del panel llevan [skip ci] y no gastan créditos; este flujo lanza una sola publicación.
+name: Publicar cambios del panel
+
+on:
+  repository_dispatch:
+    types: [sveltia-cms-publish]
+  workflow_dispatch:
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Llamar al build hook de Netlify
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Falta el secreto NETLIFY_BUILD_HOOK"; exit 1; fi
+          curl -fsS -X POST -d '{}' "$HOOK"
+          echo "Publicación solicitada a Netlify"
