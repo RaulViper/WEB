@@ -1,8 +1,8 @@
 ---
-nombre: "Luis R. Velázquez"
-cargo: "Founding Partner and General Manager"
-foto: ""
-linkedin: ""
+nombre: Luis R. Velázquez
+cargo: Founding Partner and General Manager
+foto: ''
+linkedin: ''
 orden: 1
 publicado: true
 ---
